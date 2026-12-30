@@ -4,7 +4,8 @@
 	"compatibilityLevel": "JAVA_${java_version}",
 	"client": [
 		"BlockEntityWithoutLevelRendererMixin",
-		"PlayerItemInHandLayerMixin"
+		"PlayerItemInHandLayerMixin",
+		"HotbarSlotMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

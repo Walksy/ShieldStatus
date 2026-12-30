@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import walksy.shieldstatus.config.ShieldStatusConfig;
+import walksy.shieldstatus.render.ShieldIcons;
 
 @Mixin(GuiRenderer.class)
 public abstract class GuiRendererMixin {
@@ -17,8 +17,7 @@ public abstract class GuiRendererMixin {
             at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/gui/render/GuiItemAtlas;getOrUpdate(Lnet/minecraft/client/renderer/item/TrackingItemStackRenderState;)Lnet/minecraft/client/gui/render/GuiItemAtlas$SlotView;"))
     private void prepareItemElements(MutableBoolean hasOversizedItems, GuiItemAtlas itemAtlas, GuiItemRenderState itemState, CallbackInfo ci) {
-        if (!ShieldStatusConfig.modEnabled) return;
-        if (itemState.itemStackRenderState().getModelIdentity().toString().contains("shield")) {
+        if (ShieldIcons.needsRedraw(itemState.itemStackRenderState().getModelIdentity())) {
             itemState.itemStackRenderState().setAnimated();
         }
     }

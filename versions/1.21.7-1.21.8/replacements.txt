@@ -1,0 +1,1 @@
+\bItemOwner\b => LivingEntity

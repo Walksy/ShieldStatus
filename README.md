@@ -19,6 +19,10 @@ The interpolation option gives you the choice to set the shield to either displa
 
 ![https://i.imghippo.com/files/T4Wbr1722036757.gif](https://cdn.modrinth.com/data/GfoMZ9Ly/images/bc17b904cf4562e19bf4480020000c0bfa6a882b.gif)
 
+**Shown In**
+
+Set "Shown In" to Custom to choose between your hand, the hotbar and the inventory (including chests and other menus).
+
 **Banner Texture**
 
 ![banner](https://www.image2url.com/r2/default/images/1791163919245-a17b3daa-9b42-4cee-bac1-7d230bde1d94.gif)

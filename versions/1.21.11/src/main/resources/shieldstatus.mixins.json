@@ -4,6 +4,8 @@
 	"compatibilityLevel": "JAVA_${java_version}",
 	"client": [
 		"PlayerItemInHandLayerMixin",
+		"HotbarSlotMixin",
+		"ItemModelResolverMixin",
 		"GuiRendererMixin",
 		"ShieldSpecialRendererMixin"
 	],

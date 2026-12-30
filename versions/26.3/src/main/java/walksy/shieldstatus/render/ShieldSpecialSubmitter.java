@@ -34,7 +34,7 @@ public class ShieldSpecialSubmitter {
 
     public void submit(final ItemDisplayContext context, final DataComponentMap components, final PoseStack poseStack, final SubmitNodeCollector submitNodeCollector, final int lightCoords, final int overlayCoords, final boolean hasFoil) {
         ShieldStatus.checkDisplayContext(context);
-        this.state.extractConfigState();
+        this.state.extractConfigState(context);
         final WLColor color = this.state.tintedColor;
         final int tint = color.getRGB();
         final Identifier sheet = this.state.shieldSheet;

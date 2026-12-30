@@ -21,6 +21,7 @@ import net.minecraft.world.entity.player.Player;
 import org.jetbrains.annotations.Nullable;
 import walksy.shieldstatus.GrayscaleTextureCache;
 import walksy.shieldstatus.ShieldStatus;
+import walksy.shieldstatus.render.ShieldLocation;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -51,6 +52,10 @@ public final class ShieldStatusConfig implements WalksyLibApi {
     public static boolean colorInterpolation = false;
     public static boolean grayscaleTexture = false;
     public static ShownPlayers shownPlayers = ShownPlayers.ALL;
+    public static ShownIn shownIn = ShownIn.ALWAYS;
+    public static boolean shownInHand = true;
+    public static boolean shownInHotbar = true;
+    public static boolean shownInInventory = true;
     public static boolean customEnabledShieldColor = true;
     public static boolean customUsingShieldColor = false;
     public static boolean customRisingShieldColor = false;
@@ -75,6 +80,21 @@ public final class ShieldStatusConfig implements WalksyLibApi {
             case SELF_ONLY -> self;
             case OTHER_PLAYERS_ONLY -> !self && !otherPlayersDisabledByServer;
         };
+    }
+
+    public static boolean showsIn(final ShieldLocation location) {
+        if (shownIn == ShownIn.ALWAYS) {
+            return true;
+        }
+        return switch (location) {
+            case HAND -> shownInHand;
+            case HOTBAR -> shownInHotbar;
+            case INVENTORY -> shownInInventory;
+        };
+    }
+
+    public static boolean hotbarDiffersFromInventory() {
+        return modEnabled && showsIn(ShieldLocation.HOTBAR) != showsIn(ShieldLocation.INVENTORY);
     }
 
     public static WLColor getColor(@Nullable final Player player) {
@@ -174,6 +194,10 @@ public final class ShieldStatusConfig implements WalksyLibApi {
         return Options.ofBoolean(name, getter, defaultValue, setter).saveKey(saveKey).description(description).build();
     }
 
+    private static Option<Boolean> place(final String name, final Supplier<Boolean> getter, final Consumer<Boolean> setter, final String description) {
+        return Options.ofBoolean(name, getter, true, setter).saveKey(name).availability(() -> shownIn == ShownIn.CUSTOM, AvailabilityMode.HIDE).description(description).build();
+    }
+
     private static Option<WLColor> color(final String name, final Supplier<WLColor> getter, final WLColor defaultValue, final Consumer<WLColor> setter, final Supplier<Boolean> shown) {
         return Options.ofColor(name, getter, defaultValue, setter).availability(shown, AvailabilityMode.HIDE).build();
     }
@@ -191,6 +215,12 @@ public final class ShieldStatusConfig implements WalksyLibApi {
                     .option(toggle("Mod Enabled", "Mod Enabled", () -> modEnabled, true, value -> modEnabled = value))
                     .option(Options.ofEnum("Shown Players", () -> shownPlayers, ShownPlayers.ALL, value -> shownPlayers = value, ShownPlayers.class).saveKey("Shown Players").description("Whose shields get colored").build())
                     .option(Options.ofKeybind("Cycle Shown Players", ShieldStatus.TOGGLE_SELF_STATE).build())
+                    .build())
+                .group(OptionGroup.builder("Visibility")
+                    .option(Options.ofEnum("Shown In", () -> shownIn, ShownIn.ALWAYS, value -> shownIn = value, ShownIn.class).saveKey("Shown In").description("Where the Shield State shows (hand, inventory... etc)").build())
+                    .option(place("In Hand", () -> shownInHand, value -> shownInHand = value, "Show the shield state on held shields"))
+                    .option(place("In Hotbar", () -> shownInHotbar, value -> shownInHotbar = value, "Show the shield state on the hotbar and offhand slot icons"))
+                    .option(place("In Inventory", () -> shownInInventory, value -> shownInInventory = value, "Show the shield state on item icons in the inventory, chests and every other menu"))
                     .build())
                 .group(OptionGroup.builder("Appearance")
                     .option(toggle("Interpolate Colors", "Interpolate Shield Color", () -> colorInterpolation, false, value -> colorInterpolation = value, "Fade from the disabled color back to enabled as the cooldown ends"))

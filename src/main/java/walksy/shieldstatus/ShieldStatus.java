@@ -15,6 +15,7 @@ import net.minecraft.client.resources.model.sprite.SpriteGetter;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemDisplayContext;
 import walksy.shieldstatus.config.ShieldStatusConfig;
+import walksy.shieldstatus.render.ShieldIcons;
 import walksy.shieldstatus.render.ShieldSpecialSubmitter;
 
 public class ShieldStatus implements ModInitializer {
@@ -27,6 +28,10 @@ public class ShieldStatus implements ModInitializer {
     @Override
     public void onInitialize() {
         WalksyLibEvents.END_CLIENT_TICK.register(client -> {
+            if (focusedPlayer != null && (focusedPlayer.isRemoved() || focusedPlayer.level() != client.level)) {
+                focusedPlayer = null;
+                ShieldIcons.forget();
+            }
             if (client.level != null && client.player != null && WLClient.screen() == null) {
                 if (TOGGLE_SELF_STATE.consumeClick()) {
                     ShieldStatusConfig.shownPlayers = ShieldStatusConfig.shownPlayers.next();

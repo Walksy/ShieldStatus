@@ -29,7 +29,7 @@ public class ShieldSpecialSubmitter {
 
     public void render(final ShieldModel model, final ItemDisplayContext context, final DataComponentMap components, final PoseStack poseStack, final MultiBufferSource bufferSource, final int lightCoords, final int overlayCoords, final boolean hasFoil) {
         ShieldStatus.checkDisplayContext(context);
-        this.state.extractConfigState();
+        this.state.extractConfigState(context);
         final int color = this.state.tintedColor.getRGB();
         final BannerPatternLayers patterns = components != null ? components.getOrDefault(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY) : BannerPatternLayers.EMPTY;
         final DyeColor baseColor = components != null ? components.get(DataComponents.BASE_COLOR) : null;
